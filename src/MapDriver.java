@@ -14,7 +14,7 @@ public class MapDriver {
                 return current.getNeighbor(i);
                 
             }
-            i += 1
+            i += 1;
             }
             String name2 = null;
             while (i < current.getNeighborCount()){
@@ -22,7 +22,7 @@ public class MapDriver {
             {
                 current.getNeighbor(i).setVisited(true);
                 name2 = find(current.getNeighbor(i), name).getName();
-                if name.equals(name2){
+                if (name.equals(name2)){
                     return current.getNeighbor(i);
                 }
             }
@@ -38,10 +38,11 @@ public class MapDriver {
 
     public static void clearVisited(Node current) {
         // TODO 3: Clear search visit marks throughout the graph, starting from current.
-    while (i < current.getNeighbor){
-        if current.getNeighbor(i).isVisited{
+    int i = 0;
+    while (i < current.getNeighborCount()){
+        if (current.getNeighbor(i).isVisited()){
             clearVisited(current.getNeighbor(i));
-            current.getNeighbor(i)setVisited(false);
+            current.getNeighbor(i).setVisited(false);
         }
         i += 1;
     }
@@ -50,12 +51,12 @@ public class MapDriver {
     public static Node build(MAP map) {
         Node start = null;
         while (map.hasNext()) {
-            Scanner scanner = new Scanner();
+            Scanner scanner = new Scanner(map.next());
 
             String firstName = scanner.next();
             scanner.next();
             String secondName = scanner.next();
-            void close()
+            scanner.close();
             // TODO 4: Connect both regions, using one Node object per region.
             Node first = null;
             Node second = null;
