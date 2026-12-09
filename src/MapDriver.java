@@ -1,21 +1,61 @@
-
+import java.util.Scanner;
 public class MapDriver {
     public static Node find(Node current, String name) {
         // TODO 2: Return the named reachable Node, or null.
+        
+        int i = 0;
+        current.setVisited(true);
+            if (current.getName().equals(name)){
+                return current;
+            }
+            while (i < current.getNeighborCount()){
+            if (current.getNeighbor(i).getName().equals(name)){
+                current.getNeighbor(i).setVisited(true);
+                return current.getNeighbor(i);
+                
+            }
+            i += 1
+            }
+            String name2 = null;
+            while (i < current.getNeighborCount()){
+            if (current.getNeighbor(i).isVisited() == false)
+            {
+                current.getNeighbor(i).setVisited(true);
+                name2 = find(current.getNeighbor(i), name).getName();
+                if name.equals(name2){
+                    return current.getNeighbor(i);
+                }
+            }
+            else{
+                i += 1;
+            }
+            }
+            
+            
+        
         return null;
     }
 
     public static void clearVisited(Node current) {
         // TODO 3: Clear search visit marks throughout the graph, starting from current.
+    while (i < current.getNeighbor){
+        if current.getNeighbor(i).isVisited{
+            clearVisited(current.getNeighbor(i));
+            current.getNeighbor(i)setVisited(false);
+        }
+        i += 1;
+    }
     }
 
     public static Node build(MAP map) {
         Node start = null;
         while (map.hasNext()) {
-            // TODO 1: Read the next connection line and store both region names.
-            String firstName = null;
-            String secondName = null;
+            Scanner scanner = new Scanner();
 
+            String firstName = scanner.next();
+            scanner.next();
+            String secondName = scanner.next();
+            void close()
             // TODO 4: Connect both regions, using one Node object per region.
             Node first = null;
             Node second = null;
